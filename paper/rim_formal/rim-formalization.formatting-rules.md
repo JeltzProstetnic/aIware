@@ -4,8 +4,8 @@ Rules for pandoc-based PDF generation with Unicode math support. Extends Paper 4
 
 ## Build Process
 
-- **Build tool**: `pandoc`
-- **Command**: `pandoc rim-formalization.md -H unicode-header.tex --pdf-engine=pdflatex -o rim-formalization.pdf`
+- **Build tool**: `scripts/build-md-pdf.sh` (pandoc + pdflatex with the shared preamble; fails on any `Overfull \hbox` over 2pt). From each paper's next version on (S391, Q-S390-350-CONFLICTS C6); the shared preamble's `microtype` changes pagination against earlier deposits.
+- **Command** (repo root): `TEXINPUTS=paper/rim_formal//: bash scripts/build-md-pdf.sh paper/rim_formal/rim-formalization.md <out>.pdf -H paper/rim_formal/unicode-header.tex`
 - **Unicode header**: `unicode-header.tex` provides LaTeX mappings for Unicode math symbols
 
 ## Unicode Support (via unicode-header.tex)

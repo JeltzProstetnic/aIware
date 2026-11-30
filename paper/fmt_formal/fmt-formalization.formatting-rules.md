@@ -4,8 +4,8 @@ Rules for pandoc-based PDF generation with Unicode math support.
 
 ## Build Process
 
-- **Build tool**: `pandoc`
-- **Command**: `pandoc -f markdown+autolink_bare_uris fmt-formalization.md -H unicode-header.tex --pdf-engine=pdflatex -o fmt-formalization.pdf` — the `autolink_bare_uris` extension turns the bare DOI URLs into `\url{}` so `xurl` (in the header) can break them; without it three reference-list DOIs overflow by up to 40pt (measured S324).
+- **Build tool**: `scripts/build-md-pdf.sh` (pandoc + pdflatex with the shared preamble; fails on any `Overfull \hbox` over 2pt). From each paper's next version on (S391, Q-S390-350-CONFLICTS C6); the shared preamble's `microtype` changes pagination against earlier deposits.
+- **Command** (repo root): `TEXINPUTS=paper/fmt_formal//: bash scripts/build-md-pdf.sh paper/fmt_formal/fmt-formalization.md <out>.pdf -H paper/fmt_formal/unicode-header.tex -f markdown+autolink_bare_uris` — the `autolink_bare_uris` extension turns the bare DOI URLs into `\url{}` so `xurl` (in the header) can break them; without it three reference-list DOIs overflow by up to 40pt (measured S324).
 - **Unicode header**: `unicode-header.tex` provides LaTeX mappings for Unicode math symbols
 
 ## Unicode Support (via unicode-header.tex)

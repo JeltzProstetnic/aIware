@@ -4,8 +4,8 @@ Rules for pandoc-based PDF generation with Unicode math support.
 
 ## Build Process
 
-- **Build tool**: `pandoc`
-- **Command**: `pandoc fmt-permeability-criticality.md -H unicode-header.tex --pdf-engine=pdflatex -o fmt-permeability-criticality.pdf`
+- **Build tool**: `scripts/build-md-pdf.sh` (pandoc + pdflatex with the shared preamble; fails on any `Overfull \hbox` over 2pt). From each paper's next version on (S391, Q-S390-350-CONFLICTS C6); the shared preamble's `microtype` changes pagination against earlier deposits.
+- **Command** (repo root): `TEXINPUTS=paper/fmt_permeability_criticality//: bash scripts/build-md-pdf.sh paper/fmt_permeability_criticality/fmt-permeability-criticality.md <out>.pdf -H paper/fmt_permeability_criticality/unicode-header.tex`
 - **Unicode header**: `unicode-header.tex` provides LaTeX mappings for Unicode math symbols
 
 ## Unicode Support (via unicode-header.tex)
