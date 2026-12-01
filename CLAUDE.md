@@ -8,11 +8,14 @@ Consciousness research project: theory → papers → pop-sci book → artificia
 ### Always loaded — read at session start, no trigger needed
 
 @.claude/knowledge/fmt-primer.md
+@.claude/knowledge/didactic-patterns-index.md
 
 | File | Why unconditional |
 |------|-------------------|
 | `.claude/knowledge/fmt-primer.md` (imported above) | The shared basic account of FMT, canonical here and imported by crucible. Kept current by `scripts/test_fmt_primer.py`, which `zenodo-upload.sh` runs before every FMT deposit. |
-| `.claude/knowledge/didactic-patterns.md` | The durable catalog of FMT teaching devices + the corrections not to re-introduce. **MG-directed 2026-07-31: "aIware and all its subprojects must be aware of this knowledge file, not only when I mention it explicitly."** Carrying it every session is what makes patterns get reused and gaps (`AIW-95`) visible. Co-owned with crucible (`~/crucible/docs/didactic-patterns.md`). |
+| `.claude/knowledge/didactic-patterns-index.md` (imported above) | Pattern numbers and names plus the first sentence of each caution, generated from `didactic-patterns.md` by `scripts/build_didactic_index.py` and kept in sync by `scripts/test_didactic_index.py`. **MG-directed 2026-07-31: "aIware and all its subprojects must be aware of this knowledge file, not only when I mention it explicitly."** The full registry loads on its trigger below (AIW-409). |
+
+Both files above are already in context, so never Read them; every other file `PROJECT_KNOWLEDGE:` lists loads only when its trigger below fires.
 
 ### Triggered — load only when the trigger fires
 
@@ -23,6 +26,7 @@ Consciousness research project: theory → papers → pop-sci book → artificia
 | Software Development | `~/.claude/domains/software-development/tdd-protocol.md` | Writing or modifying code (future AC implementation) |
 | Prediction Framing | `.claude/knowledge/prediction-framing.md` | Writing or revising predictions in any FMT publication or submission |
 | Prose register | `.claude/knowledge/prose-register.md` | Writing or revising any FMT paper, book or outreach prose — **and any prose sent to a named human, including replies to existing correspondents** — and before writing any red-team, review or refiner brief for such prose (paste its rhythm budget) |
+| Didactic patterns | `.claude/knowledge/didactic-patterns.md` | Writing or revising any FMT explanation, teaching device or analogy in a paper, the book, wiki or outreach (replies to researchers included), using, citing or adding a numbered pattern, or writing a red-team or review brief for such prose |
 | Neuroscience comms | `.claude/knowledge/neuroscience-communication.md` | Writing to neuroscientists (emails, papers, outreach), or citing/naming figures in any FMT venue manuscript or outreach — the "two kinds of models" rule |
 | Outreach & email | `.claude/knowledge/outreach-email.md` | Drafting, answering or tracking mail to a named person — Gmail-draft rule, comms log, recipient `Comms:` segment, the six-step outreach workflow |
 | Publication build/review | `.claude/knowledge/publication-build.md` | Building/reviewing any paper PDF or showing MG proposed paper text — canonical-PDF protection, pipelines, changes-highlighted review copies, parallel-chunk limits |
@@ -110,6 +114,7 @@ Consciousness research project: theory → papers → pop-sci book → artificia
 | MoC7 A0 poster | `bash scripts/build-moc7-poster.sh [--promote]` — sources in `scripts/assets/moc7-poster/`, output in `tmp/build-moc7-poster/`. Writes into `tmp/` only; `--promote` copies the two proof PDFs to `drafts/` and never a figure. |
 | Markdown → PDF (overflow-safe) | `bash scripts/build-md-pdf.sh <in.md> <out.pdf>` — gated: shared preamble, fails on Overfull \hbox >2pt. Use for every non-paper md→PDF; never hand-roll bare pandoc. |
 | Crawler file `wiki/llms-full.txt` | `python3 scripts/build_llms_full.py` (`--check` = staleness exit code). Built from `wiki/index.md` + 11 article pages + the FMT master verbatim — never hand-edit it; rebuild after any change to those sources (a test fails otherwise). |
+| Didactic-pattern index | `python3 scripts/build_didactic_index.py` — rerun after any edit to `didactic-patterns.md`; `pytest scripts/test_didactic_index.py` fails while the index is stale |
 | Reference-existence gate | `python3 scripts/verify_references.py --check` — offline; `--update` needs network (run under tmux). Blocks publish. |
 | md vs built PDF drift | `python3 scripts/check_md_pdf_drift.py --paper rim` — prose drift + reference-list ordering |
 | Backlog done-but-open gate | `python3 scripts/check_backlog_consistency.py` — flags open entries whose own prose announces completion. Two such entries were found in one session (`AIW-159`, `AIW-179`), each costing a later session time re-deriving settled ground. **Rule it enforces: an open entry may record a finished sub-step only if it also states what is still open.** |
